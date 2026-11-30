@@ -16,31 +16,9 @@ npm error enoent Could not read package.json: Error: ENOENT: no such file or dir
 npm error enoent This is related to npm not being able to find a file.
 ```
 
-## Build
-
-```
-$ npm run build
-```
-```
-npm error code ENOENT
-npm error syscall open
-npm error path /workspace/project/package.json
-npm error errno -2
-npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/workspace/project/package.json'
-```
-
-## Test
-
-```
-$ npm test
-```
-```
-npm error code ENOENT
-npm error syscall open
-npm error path /workspace/project/package.json
-npm error errno -2
-npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/workspace/project/package.json'
-```
+`npm run build` and `npm test` fail identically (same `ENOENT` on
+`/workspace/project/package.json`), since all three npm commands look
+for that file before doing anything else.
 
 ## Why
 

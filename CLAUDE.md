@@ -1,4 +1,4 @@
-Scanned 2026-11-30, 4d4af8b: safe (free scan), safe (model check, no exfiltration or remote-code execution found; caveat: not every file was reviewed).
+Scanned 2026-11-30, 4d4af8b: safe (free scan), safe (model check); caveat: not every file was reviewed.
 
 ## What this is
 
@@ -47,19 +47,17 @@ the real pass/fail output.
 ## Map
 
 There is no running application yet, so there are no request paths or
-data stores to diagram. The only real content is:
-
-- **Project readme** (`README.md`): states the repo's throwaway
-  purpose.
-- **Factory scaffolding** (`.claude/skills/`, `.claude/agents/`): the
-  skills and agent personas this agent reads to decide how to work;
-  excluded from the floorplan scan by design, since it's tooling, not
-  the app being built.
-
-A floorplan map was generated at `floorplan/index.html` (uncommitted,
-regenerate with `node .claude/skills/floorplan/scripts/scan.mjs .`
-then `build.mjs`) and reflects the same: one node, no edges, no flows,
-because nothing else exists to map.
+data stores to diagram. Confirmed by actually running the scan
+(`node .claude/skills/floorplan/scripts/scan.mjs .`): 3 files total, all
+classified as docs, 0 code, 0 entrypoints, 0 import edges, 0 HTTP
+routes. The 3 files are `README.md`, this file, and `.factory/env.md`;
+`.claude/` (skills and agent personas) is excluded from the walk by
+design, since it's tooling, not the app being built. No map is built or
+committed. Once real application code exists, invoke the floorplan
+skill directly (`.claude/skills/floorplan/SKILL.md`) rather than
+re-running `scan.mjs`/`build.mjs` by hand; it checks for an existing map
+itself (`scripts/status.mjs`) and picks a first run or a refresh
+accordingly.
 
 ## Fork status
 
