@@ -22,8 +22,8 @@ Nothing is off-limits inside this repo; it's a disposable test app. `.claude/` i
 
 ## Map
 
-One subsystem: `docs`, which is just `README.md`, a one-line note explaining the repo's purpose. There are no request paths, no services, and no data stores, since there is no code. Built with `node .claude/skills/floorplan/scripts/scan.mjs .` and the floorplan skill; see `floorplan/architecture.json` (not committed).
+One subsystem: `docs`, which is just `README.md`, a one-line note explaining the repo's purpose. There are no request paths, no services, and no data stores, since there is no code.
 
 ## Fork being rebuilt
 
-The repo's eventual purpose (outside this onboarding task) is a one-page personal site: an `index.html` with a heading, a two-sentence bio, and a short link list, styled with one small CSS file, plus a test checking the page has those three parts. Nothing of that exists yet, so building it is a pure addition: there is no prior site code to keep or replace.
+There is no prior site implementation in this repo. Everything built for its eventual purpose will be net-new; nothing needs to be kept or replaced.
