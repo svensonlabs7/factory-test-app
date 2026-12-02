@@ -15,19 +15,12 @@ ls: cannot access 'requirements.txt': No such file or directory
 ls: cannot access 'setup.py': No such file or directory
 ```
 
-With no manifest, every install/build/test command this host supports fails
-on that same missing file: `npm install` exit 254, `npm test` exit 254,
-`pip install -r requirements.txt` exit 1. `pytest` exits 127 (not installed
-on this host) — a fact about the host, not this repo, so it's not evidence
-either way.
-
-```
-$ git ls-files
-.factory/env.md
-.factory/scan.md
-CLAUDE.md
-README.md
-```
+With no manifest, `npm install` and `npm test` both fail on the missing
+`package.json` (exit 254), and `pip install -r requirements.txt` fails on the
+missing `requirements.txt` (exit 1) — a different missing file, same root
+cause: no manifest exists yet. `pytest` exits 127 because it isn't installed
+on this host, which is a fact about the host, not this repo, so it's not
+evidence either way.
 
 ## Toolchains available
 

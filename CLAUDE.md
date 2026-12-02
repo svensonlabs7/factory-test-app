@@ -1,4 +1,4 @@
-Scanned 2026-12-02, d3ec0b6: safe, model check: safe. Full record: `.factory/scan.md`.
+Scanned 2026-12-02, e70fc13: safe, model check: safe. Full record: `.factory/scan.md`.
 
 ## What this is
 
@@ -8,8 +8,8 @@ manifest, no framework, just the host's Node and Python toolchains.
 
 ## Build and test
 
-Nothing to install, build, or run yet. See `.factory/env.md` for the exact
-commands tried and their output.
+Nothing to install, build, or run yet. See `.factory/env.md` for the commands
+tried, their exit codes, and the available toolchains.
 
 ## Conventions
 
