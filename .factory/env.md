@@ -15,38 +15,18 @@ ls: cannot access 'requirements.txt': No such file or directory
 ls: cannot access 'setup.py': No such file or directory
 ```
 
-```
-$ npm install
-npm error code ENOENT
-npm error enoent Could not read package.json: Error: ENOENT: no such file or
-directory, open '/workspace/project/package.json'
-exit 254
-```
+With no manifest, every install/build/test command this host supports fails
+on that same missing file: `npm install` exit 254, `npm test` exit 254,
+`pip install -r requirements.txt` exit 1. `pytest` exits 127 (not installed
+on this host) — a fact about the host, not this repo, so it's not evidence
+either way.
 
 ```
-$ npm test
-npm error code ENOENT
-npm error enoent Could not read package.json: Error: ENOENT: no such file or
-directory, open '/workspace/project/package.json'
-exit 254
-```
-
-```
-$ pip install -r requirements.txt
-ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'
-exit 1
-```
-
-```
-$ pytest
-bash: pytest: command not found
-exit 127
-```
-
-```
-$ find . -maxdepth 1 -type f -not -path './.git*'
-./README.md
-./CLAUDE.md
+$ git ls-files
+.factory/env.md
+.factory/scan.md
+CLAUDE.md
+README.md
 ```
 
 ## Toolchains available
