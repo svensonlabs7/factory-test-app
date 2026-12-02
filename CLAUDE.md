@@ -1,4 +1,4 @@
-Scanned 2026-12-02, e70fc13: safe, model check: safe. Full record: `.factory/scan.md`.
+Scanned 2026-12-02, ab139fc: safe, model check: safe.
 
 ## What this is
 
@@ -13,21 +13,19 @@ tried, their exit codes, and the available toolchains.
 
 ## Conventions
 
-None established beyond matching `README.md`'s plain, short style — there is
-no application code yet to set any other pattern.
+None established beyond matching `README.md`'s plain, short style.
 
 ## Domain terms
 
-None yet; there is no domain model.
+None yet.
 
 ## Do not touch
 
-There is no application code to protect yet. `.factory/` and `CLAUDE.md`
-itself are the factory's own onboarding notes, not app behavior.
+`.factory/` and `CLAUDE.md` itself are the factory's own onboarding notes,
+not app behavior.
 
 ## Map
 
 One subsystem: **docs** — the repo's own description of its purpose
-(`README.md`) plus the factory's onboarding notes (this file, `.factory/env.md`,
-and `.factory/scan.md`). No request paths and no data stores exist because
-there is no application code.
+(`README.md`) plus the factory's onboarding notes (this file and
+`.factory/env.md`). No request paths and no data stores exist.
