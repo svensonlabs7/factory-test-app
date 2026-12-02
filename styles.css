@@ -1,0 +1,32 @@
+body {
+  max-width: 32rem;
+  margin: 4rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #222;
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+}
+
+#bio {
+  color: #444;
+}
+
+#links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+}
+
+#links a {
+  color: #06c;
+  text-decoration: none;
+}
+
+#links a:hover {
+  text-decoration: underline;
+}

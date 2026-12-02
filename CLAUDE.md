@@ -1,19 +1,21 @@
 # factory-test-app
 
-A throwaway repo the factory uses while it learns to work on other codebases. Today it
-is an empty shell: the only tracked file is a two-line `README.md`; there is no
-application code, no dependency manifest, and no stack chosen yet.
+A throwaway repo the factory uses while it learns to work on other codebases. It is a
+one-page personal site: `index.html`, `styles.css`, and a test (`test.mjs`). There is
+no dependency manifest and no framework; the page is static HTML/CSS and the test runs
+on Node's built-in test runner.
 
 ## Build and test
 
-Nothing to install, build, or run. See `.factory/env.md` for the exact check (its first
-line is `Status: pass: nothing to build yet`). Once real code lands, update both that
-file and this section with the real commands.
+Nothing to install or build. To test, run `node --test test.mjs` from the repo root.
+See `.factory/env.md` for the exact check (its first line is `Status: pass: node --test
+test.mjs`). If the page's structure changes, update both that file and this section.
 
 ## Conventions
 
-None established; `README.md` is the only tracked file. Match whatever the next commit
-introduces rather than inventing a style here.
+Plain static HTML/CSS, no framework, no build step. Tests run on Node's built-in
+`node:test`/`node:assert` rather than an added test framework. Match this rather than
+introducing new tooling for small additions.
 
 ## Domain terms
 
@@ -34,8 +36,10 @@ introduces rather than inventing a style here.
 
 ## Map
 
-One subsystem: the repo root holds `README.md` and nothing else. There are no request
-paths and no data stores yet, since there is no running code.
+One subsystem: a static page at the repo root. `index.html` holds the heading, bio,
+and link list; `styles.css` holds its styling; `test.mjs` asserts the three parts are
+present. There are no request paths and no data stores, since there is no running
+server.
 
 ## Fork rebuild
 
