@@ -1,8 +1,9 @@
 # factory-test-app
 
-A throwaway repo the factory uses while it learns to work on other codebases. Today it
-is an empty shell: the only tracked file is a two-line `README.md`; there is no
-application code, no dependency manifest, and no stack chosen yet.
+A throwaway repo the factory uses while it learns to work on other codebases. It is a
+one-page personal site: `index.html`, `styles.css`, and a test (`index.test.js`) that
+checks the page has a heading, a bio, and a list of links. There is no dependency
+manifest; the page is plain HTML/CSS and the test uses Node's built-in test runner.
 
 ## Build and test
 
@@ -11,8 +12,11 @@ built-in test runner, no dependencies). See `.factory/env.md` for the exact chec
 
 ## Conventions
 
-None established; `README.md` is the only tracked file. Match whatever the next commit
-introduces rather than inventing a style here.
+`index.html` elements that a test needs to find carry a `class` hook (`class="bio"`,
+`class="links"`) rather than being matched by position, so tests keep working as the
+page's markup around them changes. `index.test.js` reads the HTML as plain text with
+`fs.readFileSync` and regexes rather than a DOM/JSDOM dependency, matching "nothing to
+install." Follow this pattern for any new testable element.
 
 ## Domain terms
 
@@ -33,13 +37,13 @@ introduces rather than inventing a style here.
 
 ## Map
 
-One subsystem: the repo root holds `README.md` and nothing else. There are no request
-paths and no data stores yet, since there is no running code.
+One subsystem: a static page at the repo root. `index.html` is the entry point (a
+heading, a two-sentence bio, a short list of links) and links `styles.css`. There is
+no server and no data store; "serving" the site means opening `index.html` as a file
+or pointing any static file host at the repo root.
 
 ## Fork rebuild
 
-A future change will turn this shell into a one-page personal site: `index.html` (a
-heading, a two-sentence bio, a short list of links), a small `styles.css`, and a test
-asserting the page has those three parts. Kept: the repo identity and git history.
-Replaced: the placeholder `README.md`-only state, once the real page and its test land.
-Nothing is being kept from application code because none exists yet.
+Done: the empty-shell placeholder was replaced with the one-page personal site —
+`index.html`, `styles.css`, and `index.test.js` asserting the page has those three
+parts. Kept: the repo identity and git history.
