@@ -6,9 +6,8 @@ application code, no dependency manifest, and no stack chosen yet.
 
 ## Build and test
 
-Nothing to install, build, or run. See `.factory/env.md` for the exact check (its first
-line is `Status: pass: nothing to build yet`). Once real code lands, update both that
-file and this section with the real commands.
+Nothing to install or build. Run the test with `node --test index.test.js` (Node's
+built-in test runner, no dependencies). See `.factory/env.md` for the exact check.
 
 ## Conventions
 
