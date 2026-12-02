@@ -5,6 +5,12 @@ const path = require('node:path');
 
 const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
 
+// Match a tag's whole open tag (or whole element) first, then pull an attribute
+// out of the matched substring, so attribute order within the tag can't break the match.
+const attr = (tag, name) => (tag.match(new RegExp(`${name}="([^"]*)"`)) || [])[1];
+const block = (el, cls) =>
+  html.match(new RegExp(`<${el}\\b[^>]*class="${cls}"[^>]*>([\\s\\S]*?)</${el}>`));
+
 test('page has a heading', () => {
   const heading = html.match(/<h1[^>]*>(.*?)<\/h1>/s);
   assert.ok(heading, 'expected an <h1> element');
@@ -12,7 +18,7 @@ test('page has a heading', () => {
 });
 
 test('page has a two-sentence bio', () => {
-  const bio = html.match(/<p class="bio"[^>]*>(.*?)<\/p>/s);
+  const bio = block('p', 'bio');
   assert.ok(bio, 'expected a <p class="bio"> element');
   // shortcut: miscounts abbreviations like "e.g." as sentence breaks; upgrade to a real sentence splitter if the bio copy ever needs one.
   const sentences = bio[1].trim().split(/(?<=[.!?])\s+/).filter(Boolean);
@@ -20,18 +26,18 @@ test('page has a two-sentence bio', () => {
 });
 
 test('page has a short list of links', () => {
-  const list = html.match(/<ul class="links"[^>]*>(.*?)<\/ul>/s);
+  const list = block('ul', 'links');
   assert.ok(list, 'expected a <ul class="links"> of links');
-  const links = [...list[1].matchAll(/<a\s+href="([^"]*)"/g)].map((m) => m[1]);
+  const links = [...list[1].matchAll(/<a\b[^>]*>/g)].map((m) => attr(m[0], 'href'));
   assert.equal(links.length, 3, `expected 3 links, got ${links.length}`);
-  links.forEach((href) => assert.ok(href.length > 0, 'link href must not be empty'));
+  links.forEach((href) => assert.ok(href, 'link href must not be empty'));
 });
 
 test('page links a stylesheet that exists on disk', () => {
-  const link = html.match(/<link[^>]*rel="stylesheet"[^>]*>/);
+  const link = html.match(/<link\b[^>]*rel="stylesheet"[^>]*>/);
   assert.ok(link, 'expected a <link rel="stylesheet">');
-  const href = link[0].match(/href="([^"]+)"/);
+  const href = attr(link[0], 'href');
   assert.ok(href, 'expected the stylesheet <link> to carry an href');
-  const cssPath = path.join(__dirname, href[1]);
-  assert.ok(fs.existsSync(cssPath), `expected ${href[1]} to exist on disk`);
+  const cssPath = path.join(__dirname, href);
+  assert.ok(fs.existsSync(cssPath), `expected ${href} to exist on disk`);
 });
