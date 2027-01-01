@@ -1,14 +1,16 @@
 # factory-test-app
 
-A throwaway repo the factory uses while it learns to work on other codebases. Today it
-is an empty shell: the only tracked file is a two-line `README.md`; there is no
-application code, no dependency manifest, and no stack chosen yet.
+A throwaway repo the factory uses while it learns to work on other codebases. It holds
+a one-page static site (`index.html`, `styles.css`) and its test; there is still no
+dependency manifest and no framework, by design.
 
 ## Build and test
 
-Nothing to install, build, or run. See `.factory/env.md` for the exact check (its first
-line is `Status: pass: nothing to build yet`). Once real code lands, update both that
-file and this section with the real commands.
+Nothing to install; the site is plain HTML/CSS and the test uses only the Python 3
+standard library. Run `.factory/test.sh` from the repo root to run the test suite.
+Run `.factory/preview.sh` to serve the page on `$HOST:$PORT` (defaults
+`127.0.0.1:8000`); it serves only `index.html` and `styles.css`, never the rest of the
+repo. See `.factory/env.md` for the exact check.
 
 ## Conventions
 
@@ -34,13 +36,13 @@ introduces rather than inventing a style here.
 
 ## Map
 
-One subsystem: the repo root holds `README.md` and nothing else. There are no request
-paths and no data stores yet, since there is no running code.
+One subsystem: a static one-page site at the repo root (`index.html`, `styles.css`),
+tested by `tests/test_site.py` and served locally by `.factory/preview.sh`. No server,
+no data store, no request routing.
 
 ## Fork rebuild
 
-A future change will turn this shell into a one-page personal site: `index.html` (a
-heading, a two-sentence bio, a short list of links), a small `styles.css`, and a test
-asserting the page has those three parts. Kept: the repo identity and git history.
-Replaced: the placeholder `README.md`-only state, once the real page and its test land.
-Nothing is being kept from application code because none exists yet.
+Done: the shell became a one-page personal site — `index.html` (a heading, a
+two-sentence bio, a short list of links), a small `styles.css`, and
+`tests/test_site.py` asserting the page has those three parts. Kept: the repo identity
+and git history. Replaced: the placeholder `README.md`-only state.
