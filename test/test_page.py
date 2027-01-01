@@ -2,55 +2,31 @@
 """Asserts site/index.html has a heading, a two-sentence bio, and a list of links."""
 import re
 import sys
-from html.parser import HTMLParser
 from pathlib import Path
 
 INDEX_PATH = Path(__file__).resolve().parent.parent / "site" / "index.html"
 
-REGIONS = {("h1", None): "heading", ("p", "bio"): "bio", ("ul", "links"): "links"}
-
-
-class PageParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.region = None
-        self.text = {"heading": "", "bio": ""}
-        self.h1_count = 0
-        self.link_count = 0
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "h1":
-            self.h1_count += 1
-        if tag == "a" and self.region == "links" and attrs.get("href"):
-            self.link_count += 1
-        region = REGIONS.get((tag, attrs.get("class")))
-        if region:
-            self.region = region
-
-    def handle_endtag(self, tag):
-        if tag in ("h1", "p", "ul"):
-            self.region = None
-
-    def handle_data(self, data):
-        if self.region in self.text:
-            self.text[self.region] += data
-
 
 def main():
     html = INDEX_PATH.read_text()
-    page = PageParser()
-    page.feed(html)
+
+    headings = re.findall(r"<h1\b[^>]*>(.*?)</h1>", html, re.S)
+    bios = re.findall(r'<p\b[^>]*class="[^"]*\bbio\b[^"]*"[^>]*>(.*?)</p>', html, re.S)
+    links = re.findall(r'<ul\b[^>]*class="[^"]*\blinks\b[^"]*"[^>]*>(.*?)</ul>', html, re.S)
 
     checks = []
 
-    heading = page.text["heading"].strip()
-    checks.append((f"exactly one h1 with non-empty text (found {page.h1_count})", page.h1_count == 1 and bool(heading)))
+    checks.append((f"exactly one h1 (found {len(headings)})", len(headings) == 1))
 
-    sentences = [s for s in re.split(r"[.!?]", page.text["bio"]) if s.strip()]
+    heading_text = headings[0].strip() if headings else ""
+    checks.append((f"the h1 has non-empty text (found {heading_text!r})", bool(heading_text)))
+
+    bio_text = bios[0] if bios else ""
+    sentences = [s for s in re.split(r"[.!?]", bio_text) if s.strip()]
     checks.append((f"bio has exactly two sentences (found {len(sentences)})", len(sentences) == 2))
 
-    checks.append((f"link list has at least 2 links (found {page.link_count})", page.link_count >= 2))
+    link_count = len(re.findall(r"<a\b[^>]*\bhref=", links[0])) if links else 0
+    checks.append((f"link list has at least 2 links (found {link_count})", link_count >= 2))
 
     for name, ok in checks:
         print(f"{'PASS' if ok else 'FAIL'}: {name}")

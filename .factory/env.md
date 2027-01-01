@@ -34,10 +34,9 @@ is nothing to install or build first, so it's a one-line wrapper around
 $ HOST=127.0.0.1 PORT=8000 .factory/preview.sh
 ```
 
-Serves only `site/` over HTTP on `$HOST:$PORT` (defaults `127.0.0.1:8000`) via
-`python3 -m http.server --directory site`. No secrets or network calls, and nothing
-outside `site/` (repo root, `.git/`, `.claude/`, any untracked `.env`) is reachable
-regardless of which `$HOST` it's bound to.
+Serves `site/` over HTTP on `$HOST:$PORT` (defaults `127.0.0.1:8000`) via
+`python3 -m http.server --directory site`. See `.factory/preview.sh`'s header comment
+for the no-secrets guarantee it enforces.
 
 Only the npm and PyPI registries are reachable from this environment; noted here
 in case a future dependency install needs to target one of them.
